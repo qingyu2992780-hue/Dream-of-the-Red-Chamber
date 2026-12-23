@@ -1,0 +1,6 @@
+tools/out/
+tools/cache/
+原文/
+node_modules/
+__pycache__/
+*.epub

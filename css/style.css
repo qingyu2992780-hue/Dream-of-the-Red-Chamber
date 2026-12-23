@@ -1,0 +1,121 @@
+:root{color-scheme:dark;--ink:#fff1e8;--soft:#f3cbbd;--hot:#ffd9a0;--base:#8c1620;--brush:"Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi",serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#8c1620}
+body{color:var(--ink);font:17px/1.75 "Noto Serif SC","Songti SC","STSong",serif;transition:color 1.2s}
+.bg,canvas,#say{position:absolute;inset:0;width:100%;height:100%}
+.bg{opacity:0;transition:opacity 2s}.bg.on{opacity:1}.cut .bg{transition:none}
+#veil,#light{position:absolute;inset:0;opacity:0;pointer-events:none}#light{transition:opacity 2.6s}.flying #light{opacity:1;transition:none}
+nav{transition:opacity 1.6s}.flying nav{opacity:0;pointer-events:none}.touch canvas{cursor:pointer}.bg svg{display:block;width:100%;height:100%}
+canvas{touch-action:none;outline:0}p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:0}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+cite{font-style:normal;font-size:14px;color:var(--soft)}
+
+#say{pointer-events:none;overflow:hidden}#say>*{animation:in 1.4s .5s both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.low{position:absolute;left:max(6vw,24px);bottom:clamp(84px,12vh,120px)}
+.big{font:400 clamp(34px,4.4vw,64px)/1.2 var(--brush)}
+.num{font-size:18px;color:var(--soft)}.num b{font:400 30px/1.3 var(--brush);color:var(--hot)}
+.col{position:absolute;top:13vh;writing-mode:vertical-rl;font:400 clamp(27px,min(3vw,5.2vh),46px)/1.65 var(--brush);letter-spacing:.04em;text-shadow:0 0 10px var(--base),0 0 3px var(--base)}
+.l{left:max(6vw,24px)}.r{right:max(6vw,24px)}
+.names{position:absolute;right:max(6vw,24px);top:50%;translate:0 -54%;display:flex;flex-direction:column;align-items:flex-end;gap:0;font:400 clamp(20px,1.8vw,27px)/1.2 var(--brush);color:#eab4a8;animation:none!important}
+.names button{pointer-events:auto;padding:0 4px;color:#f0bdb1;transition:color .6s,letter-spacing .6s}.names button:hover{color:#fff1e8}.names [aria-current]{color:var(--hot);letter-spacing:.12em}
+.cap{position:absolute;left:max(6vw,24px);right:max(6vw,24px);bottom:clamp(96px,17vh,170px);text-align:center;font-size:18px}
+
+.door{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;white-space:nowrap}
+.doors .door{opacity:1;visibility:visible;transition:opacity .8s}
+.door button{padding:0 14px;font:400 25px/1.2 var(--brush)}.door button:hover{color:var(--hot)}
+#side{color:var(--soft)}
+
+#red{position:absolute;left:0;top:0;width:52px;height:52px;border-radius:50%}
+#red:hover::after,#red:focus-visible::after{content:"";position:absolute;inset:6px;border:1.5px solid var(--hot);border-radius:50%}
+#poem,#tell,#note{background:#fbf3e4;color:#2a1a18;border-radius:3px;box-shadow:0 8px 30px #0005}
+#poem{position:absolute;left:0;top:0;padding:14px 20px 12px;font:400 25px/1.45 var(--brush);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;pointer-events:none}
+#poem cite{font:14px/1.6 "Noto Serif SC",serif;color:#7a5550}
+#poem.on,#tell.on{opacity:1;visibility:visible;transition:opacity .5s}
+#poem.on{pointer-events:auto;cursor:pointer}
+#tell{position:absolute;left:50%;top:max(20px,4vh);translate:-50% 0;padding:10px 20px;width:max-content;max-width:calc(100% - 32px);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;pointer-events:none}
+#note{position:absolute;right:max(6vw,16px);bottom:clamp(74px,11vh,100px);width:min(400px,calc(100% - 32px));padding:18px 22px;font-size:16px;max-height:60vh;overflow:auto}
+#note p+p{margin-top:10px}
+
+nav{position:absolute;left:max(6vw,24px);right:max(6vw,24px);bottom:clamp(14px,3.4vh,34px);display:flex;gap:4px 16px;align-items:center;font-size:15px}
+#acts{display:flex;gap:16px}#acts button{padding:0 3px;border-bottom:2px solid transparent;opacity:.85}
+#acts [aria-current=true]{border-color:var(--hot);opacity:1}#acts button:hover{opacity:1}
+nav i{flex:1}#where{display:none}
+.a{width:44px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;flex:none}
+.a:hover{background:#ffffff2e}.a:disabled{opacity:.3;cursor:default}
+.a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.a[aria-pressed=false] .w{display:none}.a[aria-pressed=true] .x{display:none}.a[aria-expanded=true]{background:#ffffff40}
+#msg{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:400 clamp(60px,14vw,190px)/1 var(--brush);white-space:nowrap;text-align:center}
+#msg small{display:block;font:15px/2 "Noto Serif SC",serif}
+[data-act=gate] #acts,[data-act=gate] #home,[data-act=gate] #prev,[data-act=gate] #next{display:none}
+
+@media(max-aspect-ratio:11/10){
+ nav{left:14px;right:14px;gap:8px}#acts,#fs{display:none}#where{display:block;font-size:14px}
+ .low{left:20px;bottom:84px}.col{top:26px;font-size:clamp(23px,3.6vh,38px)}.l{left:16px}.r{right:16px}
+ .names{right:18px;top:auto;bottom:128px;translate:none;font-size:19px}.names button{min-height:40px}.cap{right:130px;left:20px;bottom:132px;text-align:left;font-size:16px}
+ .door button{font-size:21px;padding:0 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* 十二钗 */
+
+.ring{position:absolute;inset:0;animation:none!important}
+.ring button{position:absolute;left:0;top:0;width:clamp(76px,16vh,132px);height:clamp(76px,16vh,132px);border-radius:50%;pointer-events:auto;font:400 clamp(19px,2.6vh,24px)/1 var(--brush);white-space:nowrap}
+.ring span{position:absolute;left:50%;bottom:-.7em;translate:-50% 0;text-shadow:0 0 8px var(--base),0 0 3px var(--base)}.ring button:hover span{color:var(--hot)}
+.mid{position:absolute;left:50%;top:41%;translate:-50% -50%;font:400 clamp(24px,min(2.8vw,4.6vh),40px)/1.5 var(--brush);text-align:center;color:var(--soft)}
+#say>.who{animation-delay:3.2s;animation-duration:2.2s}
+.who{position:absolute;right:max(6vw,24px);bottom:clamp(100px,17vh,170px);writing-mode:vertical-rl;font:400 clamp(28px,min(3vw,5.4vh),48px)/1.2 var(--brush);color:var(--hot);text-shadow:0 0 10px var(--base)}
+@media(max-width:1040px){#acts{display:none}#where{display:block;font-size:14px}}
+@media(max-aspect-ratio:11/10){.who{writing-mode:horizontal-tb;right:auto;left:50%;translate:-50% 0;bottom:96px;font-size:28px;white-space:nowrap}.mid{top:46%}.ring button{width:76px;height:76px}}
+/* 朱楼 */
+.lit{opacity:0;transition:opacity 2.6s}[data-act=tower][data-k="4"] .lit{opacity:1}
+[data-act=tower] .names button{color:var(--soft)}[data-act=garden] .names button{color:var(--soft)}[data-act=tower] .names [aria-current],[data-act=garden] .names [aria-current]{color:var(--hot)}
+.names button:hover{color:var(--ink)!important}
+[data-act=garden] #say>*{text-shadow:0 0 5px var(--base),0 0 9px var(--base),0 0 16px var(--base),0 0 24px var(--base)}
+@media(max-aspect-ratio:11/10){[data-act=tower] .names,[data-act=garden] .names{left:14px;right:14px;bottom:80px;flex-flow:row wrap;justify-content:center;gap:0 12px}}
+.cold{opacity:0;transition:opacity 2s}[data-act=gold]:not([data-k="0"]) .cold{opacity:1;transition:opacity 6s 2.4s}
+.col small{font:.5em/2.6 "Noto Serif SC",serif;color:var(--hot);letter-spacing:.08em}
+.two{margin-top:0;translate:0 7vh}.col:has(+.two){translate:3.600em 0}.s3:has(+.two){translate:5.300em 0}
+@media(min-aspect-ratio:11/10){[data-act=garden] .names{top:26px;translate:none;flex-direction:row;gap:0 10px}}
+@media(max-aspect-ratio:11/10){.two{translate:0 24px}}
+[data-act=garden] .col{padding:30px 34px;margin:-30px -34px;background:radial-gradient(closest-side,#d5e6e2e8,#d5e6e2b0 60%,transparent)}
+.gd{opacity:0;transition:opacity 3.4s}.g0,[data-k="1"] .g1,[data-k="2"] .g2,[data-k="3"] .g3,[data-k="4"] .g4,[data-k="5"] .g5,[data-k="6"] .g6{opacity:1}
+[data-act=garden] #say::before{content:"";position:absolute;inset:auto 0 0;height:min(23%,190px);background:linear-gradient(#e6eee600,#e6eee6d9 62%);pointer-events:none}
+
+.snowy{opacity:0}
+.back p{text-shadow:0 0 6px var(--base),0 0 12px var(--base),0 0 20px var(--base)}.back .num{color:var(--ink)}
+/* 可以点的地方：两圈慢慢收拢的淡线 */
+#hint{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity 1.2s}#hint.on{opacity:.62}
+#hint b{position:absolute;left:-28px;top:-28px;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--ink);opacity:0;animation:close 3.2s cubic-bezier(.3,.1,.3,1) infinite}#hint b+b{animation-delay:.55s}
+@keyframes close{0%{transform:scale(1.7);opacity:0}35%{opacity:.9}72%{transform:scale(.34);opacity:.9}100%{transform:scale(.28);opacity:0}}
+#hint.sweep b{animation-name:sweep;animation-duration:3.8s}#hint.sweep b+b{display:none}@keyframes sweep{0%{transform:translateX(-90px) scale(.6);opacity:0}25%{opacity:.9}75%{opacity:.9}100%{transform:translateX(90px) scale(.6);opacity:0}}
+/* 右箭头外的一圈：这一幕演到哪儿了 */
+#next{position:relative}#next .run{position:absolute;inset:-5px;width:auto;height:auto;transform:rotate(-90deg);stroke:var(--hot);stroke-width:2.2;pointer-events:none}#next .run circle{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--run,0))}
+#slow{position:absolute;left:max(6vw,24px);bottom:clamp(14px,3.4vh,34px);font-size:16px;line-height:1.75;color:var(--soft);opacity:0;transition:opacity 1.6s;pointer-events:none}.doors #slow{opacity:1}
+@media(max-aspect-ratio:11/10){#slow{left:16px;right:16px;bottom:84px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){#hint b{opacity:.8}#hint b+b{display:none}}
+[data-act=garden] .names button{text-shadow:0 0 5px var(--base),0 0 10px var(--base),0 0 16px var(--base),0 0 16px var(--base)}
+/* 书名那一幕：换一个名字，圆窗里换一幅画 */
+.v{opacity:0;transition:opacity 2.2s}[data-k="0"] .v0,[data-k="1"] .v1,[data-k="2"] .v2,[data-k="3"] .v3,[data-k="4"] .v4{opacity:1}
+/* 按钮和幕名垫一层底色，落在花瓣上也看得清 */
+nav .a{background:color-mix(in srgb,var(--base) 46%,transparent)}#acts,#where{text-shadow:0 0 6px var(--base),0 0 12px var(--base),0 0 12px var(--base)}
+@media(max-aspect-ratio:11/10){.doors #slow{font-size:14px;line-height:1.6;bottom:78px}}
+@media(max-height:480px){.doors #slow{font-size:13px;line-height:1.6}}
+#acts,#where{background:color-mix(in srgb,var(--base) 52%,transparent);border-radius:24px;padding:0 12px}#where:empty{display:none!important}#acts button{opacity:.95}
+[data-act=gate] #where{display:none}
+/* 柳条先收开，字再出来 */
+[data-act=meet][data-k="1"] #say>*{animation-delay:2.2s}
+@media(max-aspect-ratio:11/10) and (max-height:700px){.doors #slow{line-height:1.45;bottom:68px;font-size:13px}}
+#where{white-space:nowrap;flex:none}.cap{text-wrap:balance;text-shadow:0 0 6px var(--base),0 0 12px var(--base),0 0 12px var(--base)}
+@media(max-aspect-ratio:11/10){.cap{right:154px}#where{padding:0 8px}}
+@media(max-width:374px){nav{gap:6px}#where{padding:0 4px;font-size:13px}}
+/* 园子里走着的时候先不出字，站定了再出 */
+[data-act=garden]:not([data-k="0"]) #say>*:not(.names){animation-delay:4.4s}
+[data-act=garden] .names{background:color-mix(in srgb,var(--base) 66%,transparent);border-radius:24px;padding:0 12px}
+@media(min-aspect-ratio:11/10){.door button{min-height:34px;font-size:clamp(19px,3.2vh,25px)}#cont{font-size:clamp(17px,2.7vh,21px)}}
+.door{text-shadow:0 0 6px var(--base),0 0 12px var(--base),0 0 12px var(--base)}#slow{text-shadow:0 0 6px var(--base),0 0 12px var(--base)}
+@media(max-aspect-ratio:11/10){#slow{bottom:24px!important;left:16px;right:auto}}
+/* 按钮之间的空处不挡下面的东西 */
+nav{pointer-events:none}nav button{pointer-events:auto}.flying nav button{pointer-events:none}
+.door{z-index:1}.door button{position:relative}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>红楼梦·正册十二幕</title>
+<meta name="claude:search" content="《红楼梦》主题的互动幻灯片，也叫石头记、花瓣动画。36501 片三维花瓣依次变成薄命司的大橱、女娲补的天、书名、绛珠草、宝黛初见、金陵十二钗判词里的十一幅画、四大家族的朱楼、大观园（入园、潇湘馆、怡红院、蘅芜苑、秋爽斋、栊翠庵、稻香村，房子是三维建模）、黛玉葬花、金锁和通灵宝玉、抄检大观园的夜、楼塌成雪，最后变回一块石头。可以翻页、点画面、给草浇水、挑书名、翻册子、逛园子、扫落花，还能找一片红花瓣。会记住上次看到哪一幕，也有风声和琴声。">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div id="bgs" aria-hidden="true"></div>
+<div id="light"></div>
+<canvas id="c" tabindex="-1" aria-label="由花瓣组成的三维画面"></canvas>
+<div id="veil"></div>
+<main>
+<div id="say" aria-live="polite"></div>
+<div class="door" id="dl"><button id="start">打开正册</button><button id="cont" hidden></button></div>
+<div class="door" id="dr"><button id="side">副册</button></div>
+<button id="red" aria-label="那片红花瓣"></button>
+<p id="slow">圈走满了，再往下翻</p>
+<i id="hint" aria-hidden="true"><b></b><b></b></i>
+<div id="poem" aria-live="polite"></div><div id="tell" role="status"></div>
+<aside id="note" hidden><div id="notebody"></div></aside>
+</main>
+<nav aria-label="翻页"><button class="a" id="home" aria-label="回到橱门"><svg viewBox="0 0 18 18"><path d="M3 2h12v13H3zM9 2v13M7 8v2M11 8v2M4 15v2M14 15v2"/></svg></button>
+<span id="acts"></span><span id="where"></span><i></i>
+<button class="a" id="nt" aria-label="注解" aria-expanded="false"><svg viewBox="0 0 18 18"><path d="M4 2h10v14H4zM7 6h4M7 9h4M7 12h2"/></svg></button>
+<button class="a" id="snd" aria-label="声音" aria-pressed="false"><svg viewBox="0 0 18 18"><path d="M2 7v4h3l4 3V4L5 7z"/><path class="w" d="M12 6.500q2 2.500 0 5M14.500 4.500q3.500 4.500 0 9"/><path class="x" d="m12.500 7 3.500 4M16 7l-3.500 4"/></svg></button>
+<button class="a" id="fs" aria-label="全屏"><svg viewBox="0 0 18 18"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/></svg></button>
+<button class="a" id="prev" aria-label="上一页"><svg viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button>
+<button class="a" id="next" aria-label="下一页"><svg class="run" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" pathLength="1"/></svg><svg viewBox="0 0 18 18"><path d="m7 3 6 6-6 6"/></svg></button></nav>
+<div id="msg" aria-hidden="true">红楼梦<small>花瓣正在落下</small></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/engine.js"></script><script src="js/sound.js"></script><script src="js/door.js"></script><script src="js/acts-1.js"></script><script src="js/pages.js"></script><script src="js/acts-2.js"></script><script src="js/garden.js"></script><script src="js/acts-3.js"></script><script src="js/scenery.js"></script><script src="js/main.js"></script>
+</body></html>
